@@ -418,7 +418,7 @@ TEST_F(SharedStorage_L2test, SetValue_ACCOUNT_Scope_JSONRPC)
         &async_handler);
     EXPECT_EQ(Core::ERROR_NONE, status);
 
-    message = "{\"scope\":\"account\",\"namespace\":\"ns1\",\"key\":\"key1\",\"value\":\"value1\"}";
+    message = "{\"value\":\"value1\",\"key\":\"key1\",\"namespace\":\"ns1\",\"scope\":\"account\"}";
     expected_status.FromString(message);
     EXPECT_CALL(async_handler, onValueChanged(MatchRequestStatus(expected_status)))
         .WillOnce(Invoke(this, &SharedStorage_L2test::onValueChanged));
@@ -565,7 +565,7 @@ TEST_F(SharedStorage_L2testDeviceScope, SetValue_DEVICE_Scope_JSONRPC)
         &async_handler);
     EXPECT_EQ(Core::ERROR_NONE, status);
 
-    message = "{\"scope\":\"device\",\"namespace\":\"ns1\",\"key\":\"key1\",\"value\":\"value1\"}";
+    message = "{\"value\":\"value1\",\"key\":\"key1\",\"namespace\":\"ns1\",\"scope\":\"device\"}";
     expected_status.FromString(message);
     EXPECT_CALL(async_handler, onValueChanged(MatchRequestStatus(expected_status)))
         .WillOnce(Invoke(this, &SharedStorage_L2testDeviceScope::onValueChanged));
